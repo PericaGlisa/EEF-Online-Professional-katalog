@@ -1,0 +1,22 @@
+# Dependencies
+node_modules
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build
+*.log
+
+# Temporary
+*.tmp
+*.temp
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Git state
+.gitignore.save
