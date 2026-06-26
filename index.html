@@ -146,6 +146,27 @@
     #vrh [data-hero-scroll] {
       padding: 14px 0 18px !important;
     }
+
+    /* Sticky category nav – fix top offset for taller mobile header */
+    /* Mobile header wraps into 2 rows (~120px total height) */
+    nav[data-print-hide] {
+      top: 120px !important;
+    }
+    nav[data-print-hide] > div {
+      padding: 10px 12px !important;
+    }
+
+    /* Product grid – 2 columns on mobile */
+    [data-print-grid] {
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 10px !important;
+    }
+
+    /* Main padding reduction on mobile */
+    main {
+      padding-left: 12px !important;
+      padding-right: 12px !important;
+    }
   }
 </style>
 </helmet>
