@@ -44,6 +44,150 @@
   @keyframes eefFade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes eefPop { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
   @keyframes eefScroll { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(7px); opacity: 1; } }
+
+  /* ── Product card hover ── */
+  .eef-card {
+    transition: box-shadow .22s cubic-bezier(.25,.8,.25,1),
+                transform .22s cubic-bezier(.25,.8,.25,1),
+                border-color .22s ease;
+    will-change: transform;
+  }
+  .eef-card:hover {
+    transform: translateY(-6px) scale(1.012);
+    box-shadow: 0 20px 48px rgba(26,20,15,0.18), 0 0 0 1.5px rgba(185,106,52,0.45);
+    border-color: rgba(185,106,52,0.45) !important;
+  }
+  .eef-card:active {
+    transform: translateY(-2px) scale(1.005);
+    transition-duration: .08s;
+  }
+  /* Image zoom on card hover */
+  .eef-card .eef-card-img {
+    transition: transform .35s cubic-bezier(.25,.8,.25,1), filter .35s ease;
+    will-change: transform;
+  }
+  .eef-card:hover .eef-card-img {
+    transform: scale(1.07);
+    filter: brightness(1.04);
+  }
+  /* Item badge pop */
+  .eef-card .eef-card-badge {
+    transition: transform .22s ease, background .22s ease, color .22s ease;
+  }
+  .eef-card:hover .eef-card-badge {
+    transform: scale(1.08);
+    background: rgba(185,106,52,0.22) !important;
+  }
+  /* Card title color shift */
+  .eef-card .eef-card-title {
+    transition: color .2s ease;
+  }
+  .eef-card:hover .eef-card-title {
+    color: #B96A34;
+  }
+  /* Image container clip for zoom */
+  .eef-card-img-wrap {
+    overflow: hidden;
+  }
+
+  /* ── Category photo separator ── */
+  .eef-cat-banner {
+    position: relative;
+    height: 140px;
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    margin-top: 8px;
+  }
+  .eef-cat-banner img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.55) saturate(1.2);
+    transition: transform 6s ease;
+  }
+  .eef-cat-banner:hover img {
+    transform: scale(1.04);
+  }
+  .eef-cat-banner-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center;
+    padding: 0 36px;
+    gap: 20px;
+    z-index: 1;
+  }
+  .eef-cat-banner-line {
+    height: 1px; flex: 0 0 48px;
+    background: rgba(185,106,52,0.9);
+  }
+  .eef-cat-banner-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 3.2vw, 38px);
+    letter-spacing: -1px;
+    color: #F5F0E8;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.6);
+  }
+  .eef-cat-banner-sub {
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(185,106,52,0.85);
+    margin-left: 6px;
+    font-family: 'DM Sans', sans-serif;
+    align-self: flex-end;
+    padding-bottom: 5px;
+  }
+  .eef-cat-banner-num {
+    margin-left: auto;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 1;
+    color: rgba(255,255,255,0.06);
+    letter-spacing: -3px;
+    user-select: none;
+  }
+
+  /* ── Micro-detail tags on card ── */
+  .eef-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .eef-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: 0.2px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(26,20,15,0.06);
+    color: #5C5045;
+    border: 1px solid rgba(26,20,15,0.08);
+    white-space: nowrap;
+    transition: background .2s, color .2s;
+  }
+  .eef-card:hover .eef-tag {
+    background: rgba(185,106,52,0.10);
+    color: #9A5020;
+    border-color: rgba(185,106,52,0.2);
+  }
+  .eef-tag-icon {
+    font-size: 9px;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 768px) {
+    .eef-cat-banner { height: 100px; border-radius: 12px; }
+    .eef-cat-banner-label { font-size: 22px; }
+    .eef-cat-banner-num { display: none; }
+  }
   @media print {
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     @page { size: A4; margin: 12mm; }
@@ -200,10 +344,11 @@
   </header>
 
   <!-- COVER -->
-  <section id="vrh" style="background:{{ espresso }}; color:#F5F0E8; position:relative; overflow:hidden; display:flex; flex-direction:column; min-height:100vh;">
-    <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="cover-bg" shape="rect" fit="cover" placeholder="Prevucite pozadinsku fotografiju (kafa / barista)" hint-size="100%,100%" style="position:absolute; inset:0; width:100%; height:100%; z-index:0;"></x-import>
-    <div style="position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg, rgba(26,20,15,0.80) 0%, rgba(26,20,15,0.74) 45%, rgba(26,20,15,0.88) 100%);"></div>
-    <div style="position:absolute; inset:0; z-index:1; background:radial-gradient(1000px 560px at 80% 12%, rgba(185,106,52,0.26), transparent 58%); pointer-events:none;"></div>
+  <section id="vrh" style="background:#1A140F; color:#F5F0E8; position:relative; overflow:hidden; display:flex; flex-direction:column; min-height:100vh;">
+    <img src="./img/hero-cover.png" alt="Premium barista oprema" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; z-index:0; filter:brightness(0.72) saturate(1.15);" />
+    <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="cover-bg" shape="rect" fit="cover" placeholder="Prevucite pozadinsku fotografiju (kafa / barista)" hint-size="100%,100%" style="position:absolute; inset:0; width:100%; height:100%; z-index:0; opacity:0;"></x-import>
+    <div style="position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg, rgba(26,20,15,0.62) 0%, rgba(26,20,15,0.45) 40%, rgba(26,20,15,0.82) 100%);"></div>
+    <div style="position:absolute; inset:0; z-index:1; background:radial-gradient(1000px 560px at 80% 12%, rgba(185,106,52,0.22), transparent 58%); pointer-events:none;"></div>
     <div data-hero-letter style="position:absolute; right:-60px; top:40px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(180px,30vw,460px); line-height:.8; color:rgba(255,255,255,0.03); pointer-events:none; user-select:none;">B</div>
     <div data-hero-inner style="max-width:1380px; margin:0 auto; padding:100px 30px 90px; position:relative; z-index:2; width:100%; flex:1;">
       <div style="display:flex; align-items:center; gap:14px; margin-bottom:42px; animation:eefFade .6s both;">
@@ -295,6 +440,7 @@
 
     <sc-for list="{{ cats }}" as="cat" hint-placeholder-count="3">
       <section id="{{ cat.anchor }}" data-cat-section="{{ cat.anchor }}" data-screen-label="{{ cat.name }}" style="padding-top:50px; scroll-margin-top:132px;">
+        {{ cat.bannerEl }}
         <div style="display:flex; align-items:flex-end; gap:18px; padding-bottom:22px; border-bottom:2px solid {{ ink }}; margin-bottom:30px;">
           <span style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:15px; color:{{ accent }}; letter-spacing:1px;">{{ cat.num }}</span>
           <h2 style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(26px,3.6vw,42px); letter-spacing:-1.2px; margin:0; line-height:1; flex:1;">{{ cat.name }}</h2>
@@ -302,21 +448,22 @@
         </div>
         <div data-print-grid style="display:grid; grid-template-columns:repeat(auto-fill,minmax(218px,1fr)); gap:18px;">
           <sc-for list="{{ cat.products }}" as="p" hint-placeholder-count="4">
-            <article onClick="{{ p.onClick }}" style="background:{{ card }}; border:1px solid rgba(0,0,0,0.07); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer; transition:box-shadow .2s, transform .2s, border-color .2s;" style-hover="box-shadow:0 16px 38px rgba(26,20,15,0.14); transform:translateY(-4px); border-color:rgba(185,106,52,0.4);">
-              <div style="position:relative; aspect-ratio:1/1; background:#FFFFFF; display:flex; align-items:center; justify-content:center; padding:14px; border-bottom:1px solid rgba(0,0,0,0.05);">
+            <article class="eef-card" onClick="{{ p.onClick }}" style="background:{{ card }}; border:1px solid rgba(0,0,0,0.07); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; cursor:pointer;">
+              <div class="eef-card-img-wrap" style="position:relative; aspect-ratio:1/1; background:#FFFFFF; display:flex; align-items:center; justify-content:center; padding:14px; border-bottom:1px solid rgba(0,0,0,0.05);">
                 <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}">
-                  <img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" decoding="async" style="max-width:100%; max-height:100%; object-fit:contain;" />
+                  <img class="eef-card-img" src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" decoding="async" style="max-width:100%; max-height:100%; object-fit:contain;" />
                 </sc-if>
                 <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ false }}">
                   <span style="font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#C7BEB2; font-family:'Space Grotesk',sans-serif;">Bez fotografije</span>
                 </sc-if>
-                <span style="position:absolute; top:10px; left:10px; font-family:'Space Grotesk',sans-serif; font-size:10.5px; font-weight:600; letter-spacing:0.4px; color:{{ accent }}; background:{{ accentSoft }}; padding:3px 8px; border-radius:6px;">{{ p.item }}</span>
+                <span class="eef-card-badge" style="position:absolute; top:10px; left:10px; font-family:'Space Grotesk',sans-serif; font-size:10.5px; font-weight:600; letter-spacing:0.4px; color:{{ accent }}; background:{{ accentSoft }}; padding:3px 8px; border-radius:6px;">{{ p.item }}</span>
               </div>
               <div style="padding:14px 15px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
-                <h3 style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14.5px; line-height:1.25; margin:0; letter-spacing:-0.2px;">{{ p.name }}</h3>
+                <h3 class="eef-card-title" style="font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14.5px; line-height:1.25; margin:0; letter-spacing:-0.2px;">{{ p.name }}</h3>
                 <sc-if value="{{ p.spec }}" hint-placeholder-val="{{ true }}">
                   <p style="margin:0; font-size:12px; line-height:1.45; color:{{ muted }};">{{ p.spec }}</p>
                 </sc-if>
+                {{ p.tagsEl }}
                 <div style="flex:1;"></div>
                 <sc-if value="{{ p.pack }}" hint-placeholder-val="{{ true }}">
                   <span style="font-size:11px; color:#A89E92; margin-top:4px;">Pakovanje: {{ p.pack }}</span>
@@ -477,8 +624,8 @@ class Component extends DCLogic {
     const showPhone = this.state.vw >= 600;
     const onPdf = () => {
       const link = document.createElement('a');
-      link.href = 'EEF_MHW-3BOMBER_Katalog_kompresovan.pdf';
-      link.download = 'EEF_MHW-3BOMBER_Katalog.pdf';
+      link.href = 'EEF_MHW-3BOMBER_KATALOG.pdf';
+      link.download = 'EEF_MHW-3BOMBER_KATALOG.pdf';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -516,18 +663,72 @@ class Component extends DCLogic {
     });
 
     let resultCount = 0;
+    // Tag extraction from spec string — returns React element
+    const parseTags = (spec, name) => {
+      if (!spec && !name) return [];
+      const text = (spec || '') + ' ' + (name || '');
+      const tags = [];
+      const dims = text.match(/\d+[,.]?\d*\s*mm/gi) || [];
+      dims.forEach(d => tags.push({ icon: '⌀', label: d.replace(/\s/g,'') }));
+      const vols = text.match(/\d+\s*ml/gi) || [];
+      vols.forEach(v => tags.push({ icon: '◎', label: v.replace(/\s/g,'') }));
+      const grams = text.match(/\b\d+\s*g\b/gi) || [];
+      grams.slice(0,1).forEach(g => tags.push({ icon: '⚖', label: g.replace(/\s/g,'') }));
+      if (/inoks|nehrđajuć/i.test(text)) tags.push({ icon: '✦', label: 'Inoks' });
+      if (/silikon/i.test(text)) tags.push({ icon: '✦', label: 'Silikon' });
+      if (/titanijum/i.test(text)) tags.push({ icon: '✦', label: 'Titanijum' });
+      if (/orah|bukva|drv/i.test(text)) tags.push({ icon: '✦', label: 'Drvo' });
+      if (/stakl/i.test(text)) tags.push({ icon: '✦', label: 'Staklo' });
+      if (/keramič/i.test(text)) tags.push({ icon: '✦', label: 'Keramika' });
+      if (/La Marzocco/i.test(text)) tags.push({ icon: '⚙', label: 'La Marzocco' });
+      if (/E61/i.test(text)) tags.push({ icon: '⚙', label: 'E61' });
+      if (/58mm/i.test(text) && /universal|univer/i.test(text)) tags.push({ icon: '⚙', label: '58mm univ.' });
+      if (/51\s*[–-]\s*54/i.test(text)) tags.push({ icon: '⚙', label: '51–54mm' });
+      if (/51\s*[–-]\s*58/i.test(text)) tags.push({ icon: '⚙', label: '51–58mm' });
+      const seen = new Set();
+      return tags.filter(t => { if (seen.has(t.label)) return false; seen.add(t.label); return true; }).slice(0, 4);
+    };
+
+    const makeTagsEl = (spec, name) => {
+      const tags = parseTags(spec, name);
+      if (!tags.length) return null;
+      return React.createElement('div', { className: 'eef-tags' },
+        ...tags.map((t, i) =>
+          React.createElement('span', { key: i, className: 'eef-tag' },
+            React.createElement('span', { className: 'eef-tag-icon' }, t.icon),
+            t.label
+          )
+        )
+      );
+    };
+
+    const makeBanner = (catName, num) => {
+      return React.createElement('div', { className: 'eef-cat-banner', 'data-print-hide': true },
+        React.createElement('img', { src: './img/cat-separator.png', alt: catName }),
+        React.createElement('div', { className: 'eef-cat-banner-overlay' },
+          React.createElement('span', { className: 'eef-cat-banner-line' }),
+          React.createElement('span', { className: 'eef-cat-banner-label' }, catName),
+          React.createElement('span', { className: 'eef-cat-banner-sub' }, 'MHW-3BOMBER'),
+          React.createElement('span', { className: 'eef-cat-banner-num' }, num),
+        )
+      );
+    };
+
     const visible = [];
     cat.categories.forEach((c, ci) => {
       let prods = c.products;
       if (q) prods = prods.filter(p => this.norm(p.name + ' ' + p.spec + ' ' + p.item).includes(q));
       if (prods.length === 0) return;
       resultCount += prods.length;
+      const num = String(ci + 1).padStart(2, '0');
       visible.push({
-        anchor: slug(c.en), num: String(ci + 1).padStart(2, '0'),
+        anchor: slug(c.en), num,
         name: c.name, count: prods.length,
+        bannerEl: makeBanner(c.name, num),
         products: prods.map(p => ({
           name: p.name, spec: p.spec || '', item: p.item || '', pack: p.pack || '',
           img: p.img || '', noImg: !p.img,
+          tagsEl: makeTagsEl(p.spec, p.name),
           onClick: () => this.setState({ selected: { ...p, cat: c.name } }),
         })),
       });
