@@ -569,7 +569,7 @@ class Component extends DCLogic {
       .then(r => r.json())
       .then(catalog => { this.setState({ catalog }); setTimeout(() => this.initSpy(), 120); })
       .catch(err => console.error('Greška pri učitavanju kataloga', err));
-    this._onKey = (e) => { if (e.key === 'Escape') this.setState({ selected: null }); };
+    this._onKey = (e) => { if (e.key === 'Escape') { document.body.style.overflow = ''; this.setState({ selected: null }); } };
     window.addEventListener('keydown', this._onKey);
     this._onResize = () => { if (window.innerWidth !== this.state.vw) this.setState({ vw: window.innerWidth }); };
     window.addEventListener('resize', this._onResize);
@@ -729,7 +729,7 @@ class Component extends DCLogic {
           name: p.name, spec: p.spec || '', item: p.item || '', pack: p.pack || '',
           img: p.img || '', noImg: !p.img,
           tagsEl: makeTagsEl(p.spec, p.name),
-          onClick: () => this.setState({ selected: { ...p, cat: c.name } }),
+          onClick: () => { document.body.style.overflow = 'hidden'; this.setState({ selected: { ...p, cat: c.name } }); },
         })),
       });
     });
@@ -752,7 +752,7 @@ class Component extends DCLogic {
       cats: visible, chips, toc, totalProducts, totalCats,
       isEmpty: q && visible.length === 0, resultCount,
       modal, modalImgEl, modalCols, showPhone, onPdf,
-      closeModal: () => this.setState({ selected: null }),
+      closeModal: () => { document.body.style.overflow = ''; this.setState({ selected: null }); },
       stop: (e) => e.stopPropagation(),
       showTop: this.state.showTop,
       scrollTop: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
